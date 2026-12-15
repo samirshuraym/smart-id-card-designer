@@ -1,0 +1,12 @@
+﻿<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='760' viewBox='0 0 1200 760'>
+<defs>
+  <linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#fbf7f0'/><stop offset='100%' stop-color='#f0e6d6'/></linearGradient>
+  <pattern id='p' x='0' y='0' width='40' height='40' patternUnits='userSpaceOnUse'>
+    <path d='M20 0 L40 20 L20 40 L0 20 Z' fill='none' stroke='#8b5e3c' stroke-width='0.6' opacity='0.12'/>
+  </pattern>
+</defs>
+<rect width='1200' height='760' fill='url(#g)'/>
+<rect width='1200' height='760' fill='url(#p)'/>
+<rect x='30' y='30' width='1140' height='700' rx='10' fill='none' stroke='#8b5e3c' stroke-width='3' opacity='0.35'/>
+<rect x='45' y='45' width='1110' height='670' rx='8' fill='none' stroke='#8b5e3c' stroke-width='1' opacity='0.25'/>
+</svg>

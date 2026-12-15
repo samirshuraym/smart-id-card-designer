@@ -2,9 +2,10 @@ import { FIELD_KEYS } from '../constants';
 import { builtInTemplates } from '../templates/builtInTemplates';
 
 describe('built-in templates', () => {
-  it('provides six unique single-sided templates', () => {
-    expect(builtInTemplates).toHaveLength(6);
-    expect(new Set(builtInTemplates.map((template) => template.id)).size).toBe(6);
+  it('provides a large catalog of unique single-sided templates', () => {
+    expect(builtInTemplates.length).toBeGreaterThanOrEqual(50);
+    expect(new Set(builtInTemplates.map((template) => template.id)).size).toBe(builtInTemplates.length);
+    expect(builtInTemplates.some((template) => template.id === 'modern-academic')).toBe(true);
     for (const template of builtInTemplates) {
       expect(template.widthMm).toBeGreaterThan(0);
       expect(template.heightMm).toBeGreaterThan(0);

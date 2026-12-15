@@ -111,6 +111,7 @@ export interface CardGeometry {
   qr: ImageBox;
   fields: Record<FieldKey, TextFieldStyle>;
   decorative: DecorativeStyle;
+  backgroundImage?: string;
 }
 
 export interface CardTemplate {

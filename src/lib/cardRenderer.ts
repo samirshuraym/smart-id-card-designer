@@ -285,6 +285,24 @@ async function drawAssetImage(
   }
 }
 
+async function drawBackgroundImage(
+  ctx: CanvasRenderingContext2D,
+  src: string | undefined,
+  width: number,
+  height: number,
+): Promise<void> {
+  if (!src) return;
+  try {
+    const image = await loadImage(src);
+    const ratio = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const drawW = image.naturalWidth * ratio;
+    const drawH = image.naturalHeight * ratio;
+    ctx.drawImage(image, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
+  } catch {
+    // A missing decorative background must not stop card rendering.
+  }
+}
+
 function roundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -574,6 +592,7 @@ export async function renderCard(
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = resolveColor(colors.background, '#FFFFFF');
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await drawBackgroundImage(ctx, colors.backgroundImage, canvas.width, canvas.height);
   drawDecorative(ctx, colors, sx, sy);
 
   await drawAssetImage(ctx, org.logo, template.geometry.logo, sx, sy);
